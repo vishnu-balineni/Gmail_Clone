@@ -1,0 +1,791 @@
+/* --- Global Resets --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f6f8fc;
+}
+
+/* --- Dashboard Layout --- */
+.hrms-layout {
+    display: flex;
+    height: 100vh;
+}
+
+.sidebar {
+    width: 260px;
+    background: white;
+    padding: 24px 12px;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #dadce0;
+}
+
+.sidebar-item {
+    padding: 12px 24px;
+    border-radius: 0 24px 24px 0;
+    margin-bottom: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #5f6368;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.2s ease;
+}
+
+.sidebar-item:hover:not(.active) {
+    background-color: #f1f3f4;
+    color: #202124;
+}
+
+.sidebar-item.active {
+    background-color: #e8f0fe;
+    color: #1a73e8;
+    font-weight: 600;
+}
+
+/* --- Main Content & Top Bar --- */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.top-bar {
+    height: 64px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    border-bottom: 1px solid #dadce0;
+}
+
+.search-wrapper {
+    display: flex;
+    align-items: center;
+    background: #f1f3f4;
+    border-radius: 8px;
+    width: 60%;
+    padding: 0 16px;
+    transition: background 0.2s;
+}
+
+.search-wrapper:focus-within {
+    background: white;
+    box-shadow: 0 1px 2px 0 rgba(60,64,67,0.3), 0 1px 3px 1px rgba(60,64,67,0.15);
+}
+
+.search-box {
+    background: transparent;
+    border: none;
+    padding: 12px;
+    width: 100%;
+    outline: none;
+    font-size: 15px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.user-avatar {
+    width: 36px;
+    height: 36px;
+    background: #1a73e8;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* --- Inbox & Email Cards --- */
+.email-container {
+    padding: 16px 24px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.mail-card {
+    background: white;
+    border-radius: 8px;
+    margin-bottom: 4px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    border: 1px solid #f1f3f4;
+    transition: box-shadow 0.1s;
+}
+
+.mail-card:hover {
+    border-color: #dadce0;
+    box-shadow: inset 1px 0 0 #dadce0, inset -1px 0 0 #dadce0, 0 1px 2px 0 rgba(60,64,67,.3), 0 1px 3px 1px rgba(60,64,67,.15);
+    z-index: 1;
+}
+
+.sender-name {
+    width: 200px;
+    font-weight: 600;
+    color: #202124;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.subject-preview {
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 14px;
+}
+
+.subject-text {
+    color: #202124;
+    font-weight: 600;
+}
+
+.snippet-text {
+    color: #5f6368;
+}
+
+/* --- Login Page --- */
+.login-container {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #f6f8fc 0%, #e9effd 100%);
+}
+
+.login-card {
+    background: white;
+    padding: 48px;
+    border-radius: 24px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    text-align: center;
+    width: 400px;
+}
+
+.main-logo {
+    width: 64px;
+    margin-bottom: 24px;
+}
+
+.login-title {
+    font-size: 24px;
+    color: #1a202c;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.login-subtitle {
+    color: #718096;
+    font-size: 15px;
+    margin-bottom: 32px;
+}
+
+.login-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px;
+    background-color: rgba(54, 91, 196, 0.747);
+    color: #374151;
+    border: 1px solid #dadce0;
+    border-radius: 100px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.login-btn:hover {
+    background-color: #16ee57;
+    border-color: #d1d5db;
+}
+
+.btn-icon {
+    width: 18px;
+}
+/* --- Compose Button (Sidebar) --- */
+.compose-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 8px 16px 20px 16px;
+    padding: 16px 24px;
+    background-color: #c2e7ff; /* Light blue action color */
+    color: #001d35;
+    border: none;
+    border-radius: 16px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    transition: box-shadow 0.2s, background-color 0.2s;
+}
+
+.compose-btn:hover {
+    background-color: #b3d7ef;
+    box-shadow: 0 4px 8px 0 rgba(0,0,0,0.14), 0 1px 2px 0 rgba(0,0,0,0.12);
+}
+
+.compose-icon {
+    font-size: 18px;
+}
+
+/* --- Detail View Updates --- */
+.detail-card {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    height: 100%;
+    overflow-y: auto;
+    border: 1px solid #dadce0;
+}
+
+.detail-subject {
+    font-size: 22px;
+    font-weight: 400;
+    color: #202124;
+    margin-bottom: 20px;
+}
+
+.detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.detail-sender-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.detail-date {
+    font-size: 12px;
+    color: #5f6368;
+}
+
+/* --- The Full Message Content --- */
+.detail-body-full {
+    margin-top: 20px;
+    line-height: 1.6;
+    color: #3c4043;
+    font-size: 15px;
+    /* This ensures that long links or wide HTML tables don't break the UI */
+    word-break: break-word; 
+    overflow-x: auto;
+}
+
+/* Ensure images inside emails don't overflow the container */
+.detail-body-full img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+}
+
+/* --- Utility --- */
+.back-btn {
+    background: none;
+    border: none;
+    color: #5f6368;
+    cursor: pointer;
+    padding: 8px 0;
+    margin-bottom: 16px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.back-btn:hover {
+    color: #202124;
+}
+/* --- Floating Compose Modal --- */
+.compose-modal {
+    position: fixed;
+    bottom: 0;
+    right: 30px; /* Adjusted spacing from edge */
+    width: 520px;
+    background: white;
+    border-radius: 8px 8px 0 0;
+    box-shadow: 0 8px 10px 1px rgba(0,0,0,0.14), 
+                0 3px 14px 2px rgba(0,0,0,0.12), 
+                0 5px 5px -3px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    z-index: 1000;
+}
+
+.compose-header {
+    background: #f2f6fc;
+    padding: 10px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 8px 8px 0 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: #041e49;
+}
+
+.close-modal {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: #5f6368;
+    line-height: 1;
+}
+
+.compose-body {
+    display: flex;
+    flex-direction: column;
+    padding: 8px 16px;
+}
+
+.compose-body input {
+    border: none;
+    border-bottom: 1px solid #f1f3f4;
+    padding: 10px 0;
+    outline: none;
+    font-size: 14px;
+}
+
+.compose-body textarea {
+    border: none;
+    resize: none;
+    padding: 12px 0;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+    color: #202124;
+}
+
+.compose-footer {
+    padding: 12px 16px;
+    border-top: 1px solid #f1f3f4;
+}
+
+.send-btn {
+    background: #0b57d0;
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s, box-shadow 0.2s;
+}
+
+.send-btn:hover {
+    background: #0842a0;
+    box-shadow: 0 1px 2px 0 rgba(60,64,67,0.302), 0 1px 3px 1px rgba(60,64,67,0.149);
+}
+
+/* --- Pagination & Layout Refinements --- */
+.pagination-bar {
+    padding: 12px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    border-top: 1px solid #dadce0;
+}
+
+.nav-group {
+    display: flex;
+    gap: 8px;
+}
+
+.nav-btn {
+    background: white;
+    border: 1px solid #dadce0;
+    border-radius: 4px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.nav-btn:disabled {
+    color: #c0c0c0;
+    cursor: not-allowed;
+    border-color: #f1f3f4;
+}
+
+/* Animation for smooth UI transitions */
+.fade-in {
+    animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+/* --- Global Search Refinements --- */
+.search-wrapper {
+    position: relative; /* So we can position the Clear button */
+    display: flex;
+    align-items: center;
+    background: #f1f3f4;
+    border-radius: 8px;
+    width: 60%;
+    padding: 0 16px;
+    transition: background 0.2s, box-shadow 0.2s;
+}
+
+/* Clear Search Button inside Input */
+.clear-search-btn {
+    background: none;
+    border: none;
+    font-size: 22px;
+    color: #5f6368;
+    cursor: pointer;
+    padding: 0 4px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background 0.2s;
+}
+
+.clear-search-btn:hover {
+    background-color: rgba(60, 64, 67, 0.08);
+    color: #202124;
+}
+
+/* No Results State */
+.no-results-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 300px;
+    color: #5f6368;
+    text-align: center;
+}
+
+.no-results-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+    opacity: 0.5;
+}
+
+/* Pagination Info Text for Search */
+.search-term-highlight {
+    color: #1a73e8;
+    font-weight: 600;
+}
+
+/* Loading Overlay (Optional: shows while fetching new search results) */
+.loading-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255, 255, 255, 0.8);
+    padding: 20px;
+    border-radius: 8px;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+/* --- New Action Buttons inside Detail View --- */
+.detail-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    
+}
+.back-btn{
+    background-color: #f8f9fa;
+    border: 1px solid #dadce0;
+    color: #444;
+    padding: 8px 20px;
+    border-radius: 18px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+}
+.back-btn:hover{
+    background-color: #f1f3f4;
+    border-color: #c0c1c2;
+    color: #202124;
+    box-shadow: 0 1px 2px 0 rgba(60,64,67,0.3);
+}
+
+.reply-btn {
+    background-color: #f8f9fa;
+    border: 1px solid #dadce0;
+    color: #444;
+    padding: 8px 20px;
+    border-radius: 18px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.reply-btn:hover {
+    background-color: #f1f3f4;
+    border-color: #c0c1c2;
+    color: #202124;
+    box-shadow: 0 1px 2px 0 rgba(60,64,67,0.3);
+}
+.action-group {
+    display: flex;
+    gap: 12px;
+}
+
+.bottom-reply-box {
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid #f1f3f4;
+    display: flex;
+    gap: 16px;
+}
+
+.action-outline-btn {
+    background: white;
+    border: 1px solid #747775;
+    color: #444746;
+    padding: 10px 24px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+.action-outline-btn:hover {
+    background-color: #f6f8fc;
+    border-color: #0b57d0;
+    color: #0b57d0;
+}
+/* This resets global styles inside the email body so they don't leak out */
+.detail-body-full {
+    all: initial; 
+    display: block;
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+    background: white;
+    padding: 24px;
+    overflow-x: auto;
+    word-break: break-word;
+}
+
+/* Re-apply the img rule after 'all: initial' */
+.detail-body-full img {
+    max-width: 100% !important;
+    height: auto !important;
+}
+
+/* Ensure tables inside the email body behave */
+.detail-body-full table {
+    border-collapse: collapse;
+}
+
+.mail-card {
+    position: relative;
+    /* ... existing styles ... */
+}
+
+.mail-trash-icon {
+    opacity: 0;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 8px;
+    border-radius: 50%;
+    transition: all 0.2s;
+    position: absolute;
+    right: 20px;
+}
+
+.mail-card:hover .mail-trash-icon {
+    opacity: 1;
+    background-color: #dd2110;
+}
+
+.trash-btn-large {
+    background-color: #fff;
+    border: 1px solid #dadce0;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    color: #d93025;
+}
+
+.trash-btn-large:hover {
+    background-color: #fce8e6;
+}
+.undo-toast {
+    position: fixed;
+    height:50px;
+    width:200px;
+    bottom: 24px;
+    left: 24px;
+    background-color: #323232;
+    color: white;
+    border-radius: 1px;
+    overflow: hidden; /* Clips the progress bar */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    z-index: 1000;
+    padding-left:10px;
+    display:flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    
+}
+
+.undo-content {
+    padding-left: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+}
+
+.undo-progress-bar {
+    height: 3px;
+    background-color: #8ab4f8; /* Google blue */
+    transition: width 1s linear;
+}
+
+.undo-btn {
+    height:25px;
+    width:50px;
+    margin-left:20px;
+    background: none;
+    background-color:  #8ab4f8;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 20px;
+}
+
+.mail-action-icon {
+    opacity: 0;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 8px;
+    margin-right: 5px;
+    border-radius: 50%;
+    transition: all 0.2s;
+}
+
+.mail-card:hover .mail-action-icon {
+    opacity: 1;
+}
+
+.mail-action-icon:hover {
+    background-color: #e8f0fe;
+}
+
+/* Update toast to handle both Archive and Trash text */
+.undo-toast {
+    /* Existing styles... */
+    background-color: #323232;
+}
+.mail-card {
+    position: relative; /* Required for absolute positioning of icons */
+    /* ... existing styles ... */
+}
+
+.mail-card-hover-actions {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    gap: 8px;
+    opacity: 0; /* Hidden by default */
+    transition: opacity 0.2s ease-in-out;
+    background: white; /* To cover snippet text when hovering */
+    padding-left: 10px;
+}
+
+.mail-card:hover .mail-card-hover-actions {
+    opacity: 1; /* Show on hover */
+}
+
+.hover-action-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    padding: 6px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hover-action-btn:hover {
+    background-color: #f1f3f4;
+}
+
+/* SKELETON ANIMATION */
+.skeleton-row {
+    pointer-events: none;
+    background: #fff;
+    border-bottom: 1px solid #f1f3f4;
+}
+
+.skeleton-element {
+    background: #eee;
+    background: linear-gradient(110deg, #ececec 8%, #f5f5f5 18%, #ececec 33%);
+    border-radius: 5px;
+    background-size: 200% 100%;
+    animation: shimmer-pulse 1.5s infinite linear;
+}
+
+@keyframes shimmer-pulse {
+    to { background-position-x: -200%; }
+}
+
+.name-box {
+    width: 150px;
+    height: 14px;
+    margin: 15px 20px;
+}
+
+.subject-box {
+    width: 40%;
+    height: 14px;
+    margin: 15px 0;
+}
